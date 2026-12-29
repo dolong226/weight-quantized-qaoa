@@ -1,6 +1,7 @@
 """Shared paths and output helper for the scripts."""
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -8,7 +9,8 @@ import numpy as np
 import scipy
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS, RESULTS = ROOT / "configs", ROOT / "results"
+CONFIGS = ROOT / "configs"
+RESULTS = Path(os.environ.get("RESULTS_DIR", ROOT / "results"))      # set RESULTS_DIR to recompute elsewhere
 sys.path.insert(0, str(ROOT))
 
 

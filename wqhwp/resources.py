@@ -80,7 +80,7 @@ def constructions(mag, b, B):
     """{construction: (rotations, Toffolis, peak extra ancillas)} for one instance with Q_b magnitudes mag.
 
     PER_TERM_L     one rotation per term of the original Hamiltonian
-    PER_TERM_LP    one rotation per nonzero term of the rounded Hamiltonian
+    PER_TERM_LP    one rotation per nonzero term of the quantized Hamiltonian
     S_DIRECT_PG_LP direct-energy oracle of Sanders et al. (Alg. 1) on the nonzero terms + phase-gradient multiplication
     VALUE          HWP per magnitude value (main construction)
     PLANE          HWP per bit-plane (an edge with several set bits appears in several groups)

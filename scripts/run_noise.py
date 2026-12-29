@@ -1,8 +1,8 @@
 """Optimizer noise floor: re-optimize EXACT with independent random starts (same instances as tradeoff.json).
 
 The paired difference r(EXACT, tradeoff.json) - r(EXACT, replica) shows how large Delta r can be from the optimizer
-alone, i.e. which part of the Delta r of a rounded arm lies within optimizer variation.
-Usage (from release/): OMP_NUM_THREADS=1 python scripts/run_noise.py [--workers 3]
+alone, i.e. which part of the Delta r of a quantized arm lies within optimizer variation.
+Usage (from the repository root): OMP_NUM_THREADS=1 python scripts/run_noise.py [--workers 3]
 """
 import argparse
 import os

@@ -1,9 +1,9 @@
-"""Gate-level check of the four constructions (value, plane, joint, pg) on every computational basis state. ~1 min.
+"""Gate-level check of the three constructions (value, plane, pg) on every computational basis state. ~1 s.
 
 A configuration passes when the circuit phase equals exp(-i gamma H_hat) up to a global phase on all 2^n basis states,
 every ancilla returns to 0, and the simulated rotation / Toffoli counts equal the counting formula of the resource tables.
 Output: results/verify.json
-Usage (from release/): python scripts/verify_circuits.py
+Usage (from the repository root): python scripts/verify_circuits.py
 """
 import cmath
 

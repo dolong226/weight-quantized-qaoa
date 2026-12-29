@@ -1,19 +1,21 @@
-"""Figure: approximation ratio vs. cumulative T-count (headline: at equal T budget, rounded weights reach higher r).
+"""Figure: approximation ratio vs. cumulative T-count (Fig. 2).
 
 Data: results/tradeoff.json (p = 1..3) + results/deep_n*.jsonl (p = 4..6, from scripts/run_extended.py).
 x = cumulative T-count of p layers in units of one exact-weight layer (median over instances);
 (a) phase separator only, (b) including the mixer (n R_x rotations per layer, 40 T each).
-Only instances with every depth of every plotted arm are used. Writes figures/fig_budget_body.tex and prints the
-paired equal-budget comparisons. Usage (from release/): python figures/fig_budget.py
+Only instances with every depth of every plotted arm are used. Writes figures/fig_budget_body.tex.
+Usage: python figures/fig_budget.py
 """
 import json
+import os
 import statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-T = {(i["n"], i["idx"]): i for i in json.loads((ROOT / "results/tradeoff.json").read_text())["instances"]}
+RESULTS = Path(os.environ.get("RESULTS_DIR", ROOT / "results"))
+T = {(i["n"], i["idx"]): i for i in json.loads((RESULTS / "tradeoff.json").read_text())["instances"]}
 deep = {}
-for f in sorted((ROOT / "results").glob("deep_n*.jsonl")):
+for f in sorted(RESULTS.glob("deep_n*.jsonl")):
     for line in f.read_text().splitlines():
         r = json.loads(line); n, idx, arm, p = r["key"]; deep[(n, idx, arm, p)] = r
 ARMS = {"EXACT": ("exact weights", "ink", "*"), "Q3": ("3-bit", "c3", "triangle*"), "Q2": ("2-bit", "c2", "square*"),
@@ -77,19 +79,3 @@ out.append(r"\end{tikzpicture}")
 (ROOT / "figures" / OUTFILE).write_text("\n".join(out) + "\n")
 
 print(f"{len(inst)} instances, n = {sorted({k[0] for k in inst})}, p <= {pmax}")
-for mixer in (False, True):
-    print("including mixer" if mixer else "phase separator only")
-    for arm in ("Q2", "Q3"):
-        for p in depths(arm):
-            # strongest exact-weight circuit that is not more expensive
-            wins = cheaper = 0; diffs = []
-            for k in inst:
-                c = cost(k, arm, p, mixer)
-                pe = max([q for q in depths("EXACT") if q <= c + 1e-9], default=0)
-                if pe == 0:
-                    continue
-                cheaper += 1
-                d = r_of(k, arm, p) - r_of(k, "EXACT", pe); diffs.append(d); wins += d > 0
-            if diffs:
-                print(f"  {arm} p={p}: vs best exact circuit within budget: r higher in {wins}/{cheaper}, "
-                      f"median diff {100 * st.median(diffs):+.2f} pts")

@@ -1,7 +1,5 @@
 """Extended experiments on top of tradeoff.json (parameters in configs/extended.json). Resumable.
 
-  coarse    coarse-synthesis baseline: the EXACT circuits of tradeoff.json at their p = 3 optimum, with an independent
-            error uniform in [-2 delta, 2 delta] on every R_z angle (diagonal model)       -> coarse_synthesis.jsonl
   deep      EXACT / Q2 / Q3 on the SK instances of tradeoff.json, continued from p = 3 to p = 6 -> deep_n<n>.jsonl
   families  Student-t5 and log-uniform weights on complete graphs, p <= 3                  -> families.jsonl
   n20       8 new SK instances with n = 20, p <= 3                                         -> sk_n20.jsonl
@@ -10,7 +8,7 @@ Every finished unit (instance, arm, depth) is appended as one JSON line; a resta
 depth chain from its last stored angles. Create the file STOP in this directory to stop after the running units.
 The optimizer protocol is that of run_tradeoff.py. results/ already holds the outputs, so a run into results/ finds
 nothing to do; use --out to recompute into another directory.
-Usage (from release/): OMP_NUM_THREADS=1 python scripts/run_extended.py {coarse,deep,families,n20,all}
+Usage (from the repository root): OMP_NUM_THREADS=1 python scripts/run_extended.py {deep,families,n20,all}
                            [--workers 2] [--n 18] [--idx 2-3] [--out DIR]
 """
 import argparse
@@ -29,7 +27,7 @@ import scipy
 from _common import ROOT, RESULTS, CONFIGS, load_config
 from wqhwp.instances import sk_instance, spins, energy
 from wqhwp.quantize import quantize, magnitudes, level_sizes
-from wqhwp.qaoa import optimize, interp, mix
+from wqhwp.qaoa import optimize, interp
 from wqhwp.resources import tcount, TROT
 
 CONFIG = "extended.json"
@@ -168,39 +166,6 @@ def n20(workers):
     chains(c["output"], insts, c["arms"], c["depths"], workers)
 
 
-# ---------------------------------------------------------------------------------- coarse-synthesis baseline
-def coarse_task(t):
-    n, idx, seed, angles = t
-    c = CFG["coarse"]
-    edges, w = sk_instance(seed, n)
-    Z, f, fmin, fmax, opt, fnorm = problem(edges, w, n)
-    H = energy(Z, edges, w); H = H / H.std()
-    p = len(angles) // 2
-    plus = np.full(2 ** n, 2 ** (-n / 2), dtype=complex)
-    out = []
-    for di, delta in enumerate(c["deltas"]):
-        rs_list = []
-        for draw in range(c["draws"]):
-            rng = np.random.default_rng([seed, 3000 + di, draw])
-            psi = plus
-            for l in range(p):
-                dphi = rng.uniform(-2 * delta, 2 * delta, len(w))        # error of each R_z angle
-                psi = mix(psi * np.exp(-1j * (angles[l] * H + energy(Z, edges, dphi / 2))), angles[p + l], n)
-            prob = np.abs(psi) ** 2
-            rs_list.append(float((prob @ f - fmin) / (fmax - fmin)))
-        out.append({"key": [n, idx, delta], "seed": seed, "L": len(w), "r": rs_list})
-    return out
-
-
-def coarse(workers):
-    c = CFG["coarse"]
-    done = done_keys(OUT / c["output"])
-    T = json.loads(TRADEOFF.read_text())["instances"]
-    tasks = [(i["n"], i["idx"], i["seed"], i["arms"]["EXACT"]["p"]["3"]["angles"]) for i in T
-             if any((i["n"], i["idx"], d) not in done for d in c["deltas"])]
-    run_pool(c["output"], tasks, coarse_task, workers)
-
-
 def main():
     global OUT
     ap = argparse.ArgumentParser()
@@ -223,7 +188,7 @@ def main():
         idx_set = set(range(int(lo), int(hi) + 1)) if hi else {int(x) for x in a.idx.split(",")}
         tag = "_part" + a.idx.replace(",", "_")
     sizes = [a.n] if a.n else CFG["deep"]["sizes"]
-    run = {"coarse": lambda: coarse(a.workers), "deep": lambda: deep(a.workers, sizes, idx_set, tag),
+    run = {"deep": lambda: deep(a.workers, sizes, idx_set, tag),
            "families": lambda: families(a.workers), "n20": lambda: n20(a.workers)}
     for e in (CFG["order"] if a.exp == "all" else [a.exp]):
         if STOP.exists():

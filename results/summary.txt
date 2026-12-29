@@ -1,0 +1,50 @@
+Table 1. Phase-separator resources, SK, two bits, n = 64 (medians)
+construction        B  rotations  Toffolis  ancillas     M1     M2
+PER_TERM_L         16       2016         0         0    1.0    1.0
+PER_TERM_LP        16       1502         0         0    1.3    1.4
+S_DIRECT_PG_LP     16          0     36134        41    0.6    1.1
+VALUE              16        456      1347        31    3.4    4.1
+PLANE              16        530      1584        31    2.9    3.5
+JOINT_PG           16          0      4983        76    4.0    8.0
+VALUE              64        153      1390       118    6.9    9.8
+PLANE            None         21      1704      2083   10.5   19.6
+n = 16..256, B = 16: T-count reduction 3.3-3.5, at most 31 ancillas
+Gate-level check: 81/81 configurations, largest phase error 2e-15
+
+B = 8: reduction 2.48, at most 15 ancillas; three two-bit layers cost at most two exact layers on 48/48
+Same synthesis precision 0.01 for both circuits: median reduction 2.7
+Same synthesis precision 1e-06 for both circuits: median reduction 3.5
+
+Table 2. Fixed depth p = 3
+family         bits   N  dropped %  T red.  loss (pp)
+SK                1  48         46    5.05       3.04
+SK                2  48         25    3.29       0.71
+SK                3  48         13    2.54       0.16
+3-regular         2  48         14    2.05       0.18
+Student-t5        2  24         33    3.69       0.83
+log-uniform       2  24         55    5.03       0.62
+SK, n = 20        2   8         23    3.48       0.67
+SK: largest two-bit loss 1.98 pp; the third exact-weight layer gains 4.8 pp (median)
+Pruning only: loss 0.14 pp (19% of the two-bit loss), reduction 1.33
+Optimal non-uniform levels: median paired change of the loss +0.01 pp, better on 24/48
+Repeated optimization: r changes by more than 0.01 pp in 2/96 runs (at most 1.1 pp)
+
+Equal T budget (Sect. 5.3)
+SK, three two-bit against two exact layers: median gain 4.1 pp, smallest 2.4 pp
+  cheaper and better, phase separator only: 144/144 (SK, Student-t5, log-uniform, 3-regular)
+  including the mixer: SK 48/48, 3-regular 10/48, 3-regular with grouped mixer 47/48
+  depths 2-6, Q2, phase separator only: 240/240 wins
+  depths 2-6, Q2, including the mixer: 240/240 wins
+  depths 2-6, Q3, phase separator only: 240/240 wins
+  depths 2-6, Q3, including the mixer: 234/240 wins
+Probability of an optimum: optimum kept on 36/48; median ratio 0.89 at equal depth, 1.93 at equal budget (higher on 46/48)
+
+Table 3. Parameter transfer from one n = 18 instance
+   n   N  loss (pp)  T red.      wins  with mixer   smallest gain with mixer (pp)
+  20  24       0.67    3.57   120/120     120/120                            2.04
+  22  24       0.72    3.55   120/120     120/120                            2.45
+  24  24       0.58    3.60   120/120     120/120                            2.56
+  26  24       0.76    3.63   120/120     120/120                            3.30
+  28  24       0.53    3.63   120/120     120/120                            3.24
+Transferred two-bit against individually optimized exact weights, n = 20, phase separator only: 40/40 wins
+Transferred two-bit against individually optimized exact weights, n = 20, including the mixer: 40/40 wins

@@ -1,0 +1,12 @@
+{
+  "description": "Parameter transfer: the optimized angles of one n = 18 SK instance are reused on larger SK instances without reoptimization.",
+  "source": {"n": 18, "idx": 0},
+  "scaling": "gamma_l -> gamma_l * sqrt(n / 18), beta_l unchanged",
+  "sizes": [20, 22, 24, 26, 28],
+  "count": 24,
+  "depth": 6,
+  "arms": ["EXACT", "Q2"],
+  "seed_base": 600000000,
+  "instance_seed": "seed = seed_base + 1000 * n + idx (the base of tradeoff.json)",
+  "output": "transfer.jsonl"
+}

@@ -1,9 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
-figures/*.aux
-figures/*.log
-figures/*.xdv
 .DS_Store
-results_extended/
+results_new/
+results/extended_meta_*.json
 STOP

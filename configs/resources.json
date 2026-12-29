@@ -1,5 +1,5 @@
 {
-  "description": "Analytic resources of the phase-separator constructions for n = 16..256 (Table 1, Sec. 5.1).",
+  "description": "Analytic resources of the phase-separator constructions for n = 16..256.",
   "sizes": [16, 32, 64, 128, 256],
   "instances_per_size": 4,
   "instance_seed": "w = default_rng(20261115 + 1000 * n + idx).normal(0, 1, n(n-1)/2)",

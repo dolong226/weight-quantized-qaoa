@@ -93,8 +93,8 @@ def _parities(c, gi, e, edges, sign, jlist, cols):
 
 
 def phase_separator(x, edges, mag, sign, d, b, gamma, mode, B):
-    """Apply the phase separator in one of four modes to basis state x (list of bits).
-    value: HWP per magnitude value; plane: HWP per bit-plane; joint: weighted adder tree, one rotation per digit;
+    """Apply the phase separator in one of three modes to basis state x (list of bits).
+    value: HWP per magnitude value; plane: HWP per bit-plane;
     pg: weighted adder tree, phase applied by an ideal phase-gradient addition.
     Returns (phase, rotations, Toffolis in the compute half, peak extra ancillas)."""
     n = len(x)
@@ -159,6 +159,6 @@ def predict(mag, b, mode, B):
                 for k in range(b):
                     if (mag[e] >> k) & 1:
                         cs[k] = cs.get(k, 0) + 1
-            t, dg = count_tree(cs)
-            rot += dg if mode == "joint" else 0; tof += t; peak = max(peak, sum(cs.values()) + t)
+            t, _ = count_tree(cs)
+            tof += t; peak = max(peak, sum(cs.values()) + t)
     return rot, tof, peak

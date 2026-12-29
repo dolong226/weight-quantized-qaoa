@@ -1,9 +1,9 @@
-"""Analytic resources of the phase-separator constructions for n = 16..256 (Table 1, Sec. 5.1). A few seconds.
+"""Analytic resources of the phase-separator constructions for n = 16..256. A few seconds.
 
 For every instance, Q_b magnitudes are compiled by each construction; reductions are per-term rotation cost divided by
-the construction's cost, against the original (red_L) and the rounded (red_Lp) Hamiltonian, under models M1 and M2.
+the construction's cost, against the original (red_L) and the quantized (red_Lp) Hamiltonian, under models M1 and M2.
 Output: results/resources.json (per-instance rows and medians per size / b / B)
-Usage (from release/): python scripts/run_resources.py
+Usage (from the repository root): python scripts/run_resources.py
 """
 import numpy as np
 

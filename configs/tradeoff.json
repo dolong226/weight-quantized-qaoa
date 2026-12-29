@@ -1,5 +1,5 @@
 {
-  "description": "Quality-resource trade-off of weight quantization on SK instances (Tables 2-3, Fig. 2, Sec. 5.2-5.3).",
+  "description": "Quality-resource trade-off of weight quantization on SK instances.",
   "family": "SK: complete graph, w_ij ~ N(0,1), minimize E_w = sum w_ij z_i z_j",
   "family_key": "sk",
   "sizes": {

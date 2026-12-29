@@ -1,9 +1,9 @@
-"""Quality-resource trade-off: QAOA with original and rounded weights, p = 1..3.
+"""Quality-resource trade-off: QAOA with original and quantized weights, p = 1..3.
 
 The config fixes the instance family, sizes, seeds and arms. Output (named in the config): per instance and arm the
 weight error eps, nonzero terms L_nz, VALUE T-count for arms with sign absorption, and r, P_opt, angles at each depth.
 About 2 h per config with 8 workers on a laptop.
-Usage (from release/): OMP_NUM_THREADS=1 python scripts/run_tradeoff.py [--config tradeoff.json] [--workers 8]
+Usage (from the repository root): OMP_NUM_THREADS=1 python scripts/run_tradeoff.py [--config tradeoff.json] [--workers 8]
                        [--only n:idx]
 """
 import argparse

@@ -1,6 +1,6 @@
 """Ideal statevector QAOA and the angle optimizer.
 
-The phase separator implements a (possibly rounded) Hamiltonian H, while the objective is always the ORIGINAL cost:
+The phase separator implements a (possibly quantized) Hamiltonian H, while the objective is always the ORIGINAL cost:
 angles maximize E_psi[f_norm] with f = -E_w standardized.
 """
 import numpy as np
