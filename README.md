@@ -30,7 +30,7 @@ Sherrington-Kirkpatrick instances with 20 to 28 qubits.
 ## Try it
 
 ```bash
-git clone https://github.com/dolong226/wqhwp.git && cd wqhwp
+git clone https://github.com/dolong226/weight-quantized-qaoa.git && cd weight-quantized-qaoa
 python -m venv .venv && source .venv/bin/activate      # Python 3.14
 pip install -r requirements.txt
 ```
@@ -67,7 +67,7 @@ for the script, data file and running time behind each result.
   title  = {Reducing T-Count in Fault-Tolerant QAOA via Weight Quantization and Rotation Grouping},
   author = {Do, Duc Long and Nguyen, Hong-Anh and Nguyen, Van-Duy},
   year   = {2026},
-  url    = {https://github.com/dolong226/wqhwp}
+  url    = {https://github.com/dolong226/weight-quantized-qaoa}
 }
 ```
 
